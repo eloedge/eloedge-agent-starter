@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "eloedge": {
+      "url": "https://eloedge.com/api/mcp/mcp",
+      "headers": {
+        "Authorization": "Bearer ek_your_key"
+      }
+    },
+    "eloedge-data": {
+      "url": "https://eloedge.com/api/mcp-data/mcp",
+      "headers": {
+        "Authorization": "Bearer ek_your_key"
+      }
+    }
+  }
+}

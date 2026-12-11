@@ -1,0 +1,9 @@
+# Copy into ~/.codex/config.toml and run: export ELOEDGE_API_KEY="ek_your_key"
+
+[mcp_servers.eloedge]
+url = "https://eloedge.com/api/mcp/mcp"
+bearer_token_env_var = "ELOEDGE_API_KEY"
+
+[mcp_servers.eloedge_data]
+url = "https://eloedge.com/api/mcp-data/mcp"
+bearer_token_env_var = "ELOEDGE_API_KEY"
