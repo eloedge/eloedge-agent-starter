@@ -28,7 +28,7 @@ Connect me to EloEdge using https://eloedge.com/auth.md
 Your agent will display a short link and 6-digit approval code to connect via Google or X for up to 30 days (read-only).
 
 ### Option B — Static API Key (`ek_...`, Best for Config Files & Bots)
-Create a key on [eloedge.com/account](https://eloedge.com/account) (Plus is $9/mo with a 7-day free trial, card required; Pro is $49/mo and Ultra is $99/mo. Free signed-in web accounts browse live probabilities and the `/data` catalog in the browser).
+Create a key on [eloedge.com/account](https://eloedge.com/account) (Plus is $30/mo or $300/yr with a 7-day free trial, card required; Pro is $50/mo and Ultra is $75/mo. Free signed-in web accounts browse live probabilities and the `/data` catalog in the browser).
 
 **Claude Code CLI** (see [`configs/claude-code.sh`](configs/claude-code.sh)):
 ```bash
