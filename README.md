@@ -1,13 +1,13 @@
-# EloEdge Agent & API Starter (`eloedge.com`)
+# EloEdge Agent, Backtesting & API Starter (`eloedge.com`)
 
-Working Python, TypeScript, and MCP starter templates for **[EloEdge](https://eloedge.com)** (operated by **EloEdge LLC**):
+Working Python, TypeScript, and MCP starter templates for **[EloEdge](https://eloedge.com)** (operated by **EloEdge LLC**)—built around the historical data and live probability feeds quantitative traders and AI agents need to **create, backtest, and run their own prediction-market trading algorithms**:
 
-- **Calibrated live probability models (`model_p`)** for Kalshi financial markets (15-minute crypto & gold/silver, hourly & daily price ladders, S&P 500 & Nasdaq-100 daily up/down, commodity dailies), Polymarket US 5-minute & hourly crypto windows, and **7 Beta live sports feeds** (NBA, CBB, NFL, NHL, NCAAF, Tennis, Soccer).
-- **EloEdge Outliers (Polymarket):** baseline-relative unusual-trading surveillance checked every 30 seconds (fresh-wallet big first bets, new-wallet waves, money rushes, price jumps, long-shot loading, proven wallets, dormant wallets) with a [free public empirical scorecard](https://eloedge.com/predictions/scorecard) and immutable revision cursor.
-- **Historical SQL & Apache Parquet Data Store:** 6.7B+ rows of settled Kalshi & Polymarket markets, 1-second crypto spot history, recorded model track records (`model-track-record`), Outliers archives, and sports histories—browsable free at [eloedge.com/data](https://eloedge.com/data).
-- **Read-only by design:** EloEdge carries **no Kalshi order-book prices** and **places no trades**. Pair EloEdge's independent probability and anomaly layer with Kalshi's or Polymarket's native API for quotes and execution.
+- **Historical SQL & Apache Parquet Data Store (6.7B+ rows):** settled Kalshi & Polymarket markets, 1-second spot price history, recorded model probabilities & track records (`model-track-record`, `model-p-1s`), 15-minute crypto tick & window archives, Polymarket Outliers history, and macro catalyst schedules. Live intraday datasets publish every 5–15 minutes as windows settle; browse the catalog free at [eloedge.com/data](https://eloedge.com/data) and query via read-only SQL or bulk Apache Parquet downloads.
+- **Calibrated live probability models (`model_p`):** independent real-time probability feeds for Kalshi financial markets (15-minute crypto & gold/silver, hourly & daily price ladders, S&P 500 & Nasdaq-100 daily up/down, commodity dailies), Polymarket US 5-minute & hourly crypto windows, and **7 Beta live sports feeds** (NBA, CBB, NFL, NHL, NCAAF, Tennis, Soccer).
+- **EloEdge Outliers (Polymarket):** baseline-relative unusual-trading surveillance checked every 30 seconds (fresh-wallet big first bets, new-wallet waves, money rushes, price jumps, long-shot loading, proven wallets, dormant wallets) with an empirical scorecard (Plus, Pro, and Ultra; methodology public at [eloedge.com/predictions/methods](https://eloedge.com/predictions/methods)) and immutable revision cursor.
+- **Read-only by design:** EloEdge carries **no Kalshi order-book prices** and **places no trades**. Pair EloEdge's historical datasets and independent probability/anomaly layer with Kalshi's or Polymarket's native API for quotes and execution.
 
-> **Disambiguation:** This repository is for **EloEdge LLC (`https://eloedge.com`)** and is not affiliated with `eloedge.org`, `JerkyJesse/ELOEdge`, or Elo Touch Solutions (`Elo Edge Connect`).
+> **Disambiguation:** This repository is for **EloEdge LLC (`https://eloedge.com`)** and is not affiliated with `eloedge.org`, `JerkyJesse/ELOEdge`, Elo Touch Solutions (`Elo Edge Connect`), or the sports-betting app `Outlier.bet` (EloEdge Outliers is a Polymarket unusual-trading detector).
 
 ---
 
@@ -17,10 +17,10 @@ EloEdge hosts two Streamable HTTP MCP servers (no local packages required):
 
 | Server | Streamable HTTP URL | Tools |
 |---|---|---|
-| **Live Probabilities, Outliers & Sports MCP** | `https://eloedge.com/api/mcp/mcp` | 49 tools (45 named + 4 legacy aliases) |
-| **Historical SQL & Parquet Data MCP** | `https://eloedge.com/api/mcp-data/mcp` | 4 tools (`data_catalog`, `data_describe`, `data_query`, `data_files`) |
+| **Historical SQL & Parquet Data MCP** | `https://eloedge.com/api/mcp-data/mcp` | 4 tools (`data_catalog`, `data_describe`, `data_query`, `data_files`) — backtesting & strategy research over 6.7B+ rows |
+| **Live Probabilities, Outliers & Sports MCP** | `https://eloedge.com/api/mcp/mcp` | 49 tools (45 named + 4 legacy aliases) — live `model_p`, Outliers & catalysts |
 
-### Option A — Interactive Agent Self-Connect (Existing Paid Account)
+### Option A — Interactive Agent Self-Connect (Signed-In Account)
 Paste this prompt into Claude Code, Cursor, or any MCP-capable agent:
 ```text
 Connect me to EloEdge using https://eloedge.com/auth.md
@@ -28,7 +28,7 @@ Connect me to EloEdge using https://eloedge.com/auth.md
 Your agent will display a short link and 6-digit approval code to connect via Google or X for up to 30 days (read-only).
 
 ### Option B — Static API Key (`ek_...`, Best for Config Files & Bots)
-Create a key on [eloedge.com/account](https://eloedge.com/account) (Plus includes a 7-day free trial with card required; Free signed-in web accounts view live probabilities on site pages without an API key).
+Create a key on [eloedge.com/account](https://eloedge.com/account) (Plus is $9/mo with a 7-day free trial, card required; Pro is $49/mo and Ultra is $99/mo. Free signed-in web accounts browse live probabilities and the `/data` catalog in the browser).
 
 **Claude Code CLI** (see [`configs/claude-code.sh`](configs/claude-code.sh)):
 ```bash
